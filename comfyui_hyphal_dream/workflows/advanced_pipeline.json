@@ -1,0 +1,99 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HyphalDreamLoader",
+      "pos": [100, 100],
+      "size": [320, 120],
+      "inputs": [],
+      "outputs": [["HYPHAL_DREAM_MODEL", 0]],
+      "widgets_values": ["wan_t2v_1.3b", "int8", "cuda", "./data/indexes/memory_palace.pkl"]
+    },
+    {
+      "id": 2,
+      "type": "HyphalDreamMemoryPalace",
+      "pos": [100, 300],
+      "size": [320, 80],
+      "inputs": [],
+      "outputs": [["STRING", 0]],
+      "widgets_values": ["./videos", "./data/indexes"]
+    },
+    {
+      "id": 3,
+      "type": "HyphalDreamGenerate",
+      "pos": [500, 100],
+      "size": [320, 280],
+      "inputs": [["HYPHAL_DREAM_MODEL", 0]],
+      "outputs": [["IMAGE", 0], ["STRING", 1]],
+      "widgets_values": ["a cyberpunk city at night with flying cars", 81, 480, 480, 5.0, 50, 42]
+    },
+    {
+      "id": 4,
+      "type": "HyphalDreamVideoOutput",
+      "pos": [900, 100],
+      "size": [320, 100],
+      "inputs": [["IMAGE", 0]],
+      "outputs": [["STRING", 0]],
+      "widgets_values": ["hyphal_advanced", 24.0]
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [900, 250],
+      "size": [320, 280],
+      "inputs": [["IMAGE", 0]],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "ShowText",
+      "pos": [1300, 100],
+      "size": [400, 200],
+      "inputs": [["STRING", 0]],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "ShowText",
+      "pos": [1300, 350],
+      "size": [400, 100],
+      "inputs": [["STRING", 1]],
+      "outputs": [],
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [1, 0, 3, 0, "HYPHAL_DREAM_MODEL"],
+    [3, 0, 4, 0, "IMAGE"],
+    [3, 0, 5, 0, "IMAGE"],
+    [4, 0, 6, 0, "STRING"],
+    [3, 1, 7, 0, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "Model Setup",
+      "bounding": [80, 80, 380, 360],
+      "color": "#3f789e",
+      "font_size": 24
+    },
+    {
+      "title": "Generation",
+      "bounding": [480, 80, 380, 320],
+      "color": "#8f3f7e",
+      "font_size": 24
+    },
+    {
+      "title": "Output",
+      "bounding": [880, 80, 840, 420],
+      "color": "#3f8f4e",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

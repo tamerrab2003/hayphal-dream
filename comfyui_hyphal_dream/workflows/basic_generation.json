@@ -1,0 +1,51 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HyphalDreamLoader",
+      "pos": [100, 100],
+      "size": [320, 120],
+      "inputs": [],
+      "outputs": [["HYPHAL_DREAM_MODEL", 0]],
+      "widgets_values": ["wan_t2v_1.3b", "none", "cuda", ""]
+    },
+    {
+      "id": 2,
+      "type": "HyphalDreamGenerate",
+      "pos": [500, 100],
+      "size": [320, 280],
+      "inputs": [["HYPHAL_DREAM_MODEL", 0]],
+      "outputs": [["IMAGE", 0], ["STRING", 1]],
+      "widgets_values": ["a beautiful sunset over the ocean", 81, 480, 480, 5.0, 50, -1]
+    },
+    {
+      "id": 3,
+      "type": "HyphalDreamVideoOutput",
+      "pos": [900, 100],
+      "size": [320, 100],
+      "inputs": [["IMAGE", 0]],
+      "outputs": [["STRING", 0]],
+      "widgets_values": ["hyphal_dream", 16.0]
+    },
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "pos": [900, 250],
+      "size": [320, 100],
+      "inputs": [["IMAGE", 0]],
+      "outputs": [],
+      "widgets_values": ["hyphal_preview"]
+    }
+  ],
+  "links": [
+    [1, 0, 2, 0, "HYPHAL_DREAM_MODEL"],
+    [2, 0, 3, 0, "IMAGE"],
+    [2, 0, 4, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

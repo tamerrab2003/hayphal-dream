@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  hyphal-dream-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: hyphal-dream:latest
+    container_name: hyphal-dream-api
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+      - HYPHAL_DREAM_CACHE_DIR=/data/models
+    volumes:
+      - ./data:/data
+      - ./models:/app/models
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/system/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: ComfyUI companion
+  comfyui:
+    image: yanwk/comfyui-boot:latest
+    container_name: hyphal-dream-comfyui
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./comfyui_models:/app/models
+      - ./comfyui_output:/app/output
+      - ./comfyui_input:/app/input
+      - ./comfyui_custom_nodes:/app/custom_nodes
+    ports:
+      - "8188:8188"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

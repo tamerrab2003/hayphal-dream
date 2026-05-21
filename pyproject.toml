@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyphal-dream"
+version = "4.0.0"
+description = "Bio-inspired video generation with genetic memory, retrieval synthesis, and sparse diffusion"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Hyphal-Dream Team"},
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Video",
+]
+
+dependencies = [
+    "torch>=2.4.0",
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+diffusers = [
+    "diffusers>=0.32.0",
+    "transformers>=4.40.0",
+    "accelerate>=0.30.0",
+]
+models = [
+    "diffusers>=0.32.0",
+    "transformers>=4.40.0",
+    "accelerate>=0.30.0",
+    "sentence-transformers>=2.7.0",
+    "faiss-cpu>=1.8.0",
+]
+quantization = [
+    "torchao>=0.3.0",
+    "bitsandbytes>=0.43.0",
+]
+quality = [
+    "lpips>=0.1.4",
+    "clip-by-openai",
+]
+render = [
+    "imageio>=2.34.0",
+    "imageio-ffmpeg>=0.4.9",
+]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "pydantic>=2.7.0",
+]
+ui = [
+    "gradio>=4.0.0",
+]
+comfy = [
+    "torch",
+]
+train = [
+    "opencv-python>=4.9.0",
+    "sentence-transformers>=2.7.0",
+    "faiss-cpu>=1.8.0",
+]
+all = [
+    "diffusers>=0.32.0",
+    "transformers>=4.40.0",
+    "accelerate>=0.30.0",
+    "sentence-transformers>=2.7.0",
+    "faiss-cpu>=1.8.0",
+    "torchao>=0.3.0",
+    "bitsandbytes>=0.43.0",
+    "lpips>=0.1.4",
+    "imageio>=2.34.0",
+    "imageio-ffmpeg>=0.4.9",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "pydantic>=2.7.0",
+    "gradio>=4.0.0",
+    "opencv-python>=4.9.0",
+]
+
+[project.scripts]
+hyphal-dream = "hyphal_dream.core.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hyphal-dream/hyphal-dream"
+Documentation = "https://hyphal-dream.readthedocs.io"
+Repository = "https://github.com/hyphal-dream/hyphal-dream"
+Issues = "https://github.com/hyphal-dream/hyphal-dream/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hyphal_dream = ["*.json", "*.yaml", "*.yml"]
