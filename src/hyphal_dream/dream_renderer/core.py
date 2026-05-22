@@ -22,37 +22,35 @@ class DreamRenderer:
     def __init__(self, device: str = "cuda"):
         self.device = device
 
-    def temporal_smooth(self, frames: torch.Tensor,
-                        window_size: int = 3) -> torch.Tensor:
+    def temporal_smooth(self, frames: torch.Tensor, window_size: int = 3) -> torch.Tensor:
         """
         Apply temporal smoothing to reduce flicker.
-
-        Args:
-            frames: [B, C, T, H, W] or [T, C, H, W]
-            window_size: Temporal smoothing window
-
-        Returns:
-            Smoothed frames
+        Input: [T, C, H, W]
+        Output: [T, C, H, W]
         """
-        if frames.dim() == 4:
-            frames = frames.unsqueeze(0)
-
-        B, C, T, H, W = frames.shape
-
+        if frames.dim() != 4:
+            raise ValueError(f"Expected 4D input [T, C, H, W], got {frames.dim()}D")
+        
+        T, C, H, W = frames.shape
+        
+        # Don't add batch dimension — operate directly on [T, C, H, W]
+        # Reshape to [1, C, T, H, W] for conv3d
+        frames_5d = frames.unsqueeze(0)  # [1, C, T, H, W]
+        
         # Gaussian temporal kernel
         kernel = self._gaussian_kernel(window_size).to(frames.device)
         kernel = kernel.view(1, 1, window_size, 1, 1)
-
+        
         # Pad temporally
         pad = window_size // 2
-        padded = F.pad(frames, (0, 0, 0, 0, pad, pad), mode='replicate')
-
+        padded = F.pad(frames_5d, (0, 0, 0, 0, pad, pad), mode='replicate')
+        
         # Convolve along temporal dimension
-        # Reshape for conv3d: [B, C, D, H, W] where D = T + 2*pad
         smoothed = F.conv3d(padded, kernel.expand(C, 1, window_size, 1, 1),
-                           groups=C, padding=0)
-
-        return smoothed
+                            groups=C, padding=0)
+        
+        # Remove batch dimension, return [T, C, H, W]
+        return smoothed.squeeze(0)
 
     def _gaussian_kernel(self, size: int, sigma: float = 1.0) -> torch.Tensor:
         """Create 1D Gaussian kernel."""
